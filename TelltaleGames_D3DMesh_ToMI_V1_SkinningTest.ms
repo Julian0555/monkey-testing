@@ -2731,6 +2731,9 @@ rollout TelltaleImporter "Telltale Games 'Almost All-In-One' Model Importer" wid
 													if v1SourceNormals.count == v1VertCount do append AllNormal_array v1SourceNormals[sourceVertex]
 													if v1SourceUVs.count == v1VertCount do append AllUV_array v1SourceUVs[sourceVertex]
 													if v1WeightsAvailable and v1UsedVertices[sourceVertex] then (
+														if (sourceVertex > v1RawWeights.count) or (sourceVertex > v1RawBoneIDs.count) then (
+															v1WeightsAvailable = false
+														) else (
 														local rawWeight = v1RawWeights[sourceVertex]
 														local rawBone = v1RawBoneIDs[sourceVertex]
 														local mappedIDs = #()
@@ -2750,6 +2753,8 @@ rollout TelltaleImporter "Telltale Games 'Almost All-In-One' Model Importer" wid
 														)
 													)
 													append AllWeight_array (Weight_data BoneIDs:mappedIDs weights:mappedWeights)
+														)
+													)
 													)
 												)
 											for tri = 0 to (sub.PolygonCount - 1) do (
