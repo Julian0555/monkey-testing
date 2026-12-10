@@ -2736,23 +2736,27 @@ rollout TelltaleImporter "Telltale Games 'Almost All-In-One' Model Importer" wid
 														) else (
 														local rawWeight = v1RawWeights[sourceVertex]
 														local rawBone = v1RawBoneIDs[sourceVertex]
-														local mappedIDs = #()
-														local mappedWeights = #()
-														for influence = 1 to 3 do (
-														if rawWeight[influence] > 0 do (
-															local localBone = rawBone[influence] + 1
-															if (localBone < 1) or (localBone > v1PaletteMaps[sub.PaletteIndex + 1].count) then (
-																v1WeightsAvailable = false
-															) else (
-																local skeletonBone = v1PaletteMaps[sub.PaletteIndex + 1][localBone]
-																if skeletonBone < 1 then v1WeightsAvailable = false else (
-																	append mappedIDs skeletonBone
-																	append mappedWeights rawWeight[influence]
+														if (rawWeight == undefined) or (rawBone == undefined) then (
+															v1WeightsAvailable = false
+														) else (
+															local mappedIDs = #()
+															local mappedWeights = #()
+															for influence = 1 to 3 do (
+																if rawWeight[influence] > 0 do (
+																	local localBone = rawBone[influence] + 1
+																	if (localBone < 1) or (localBone > v1PaletteMaps[sub.PaletteIndex + 1].count) then (
+																		v1WeightsAvailable = false
+																	) else (
+																		local skeletonBone = v1PaletteMaps[sub.PaletteIndex + 1][localBone]
+																		if skeletonBone < 1 then v1WeightsAvailable = false else (
+																			append mappedIDs skeletonBone
+																			append mappedWeights rawWeight[influence]
+																		)
+																	)
 																)
 															)
+															append AllWeight_array (Weight_data BoneIDs:mappedIDs weights:mappedWeights)
 														)
-													)
-													append AllWeight_array (Weight_data BoneIDs:mappedIDs weights:mappedWeights)
 														)
 													)
 													)
