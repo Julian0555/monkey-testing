@@ -2813,6 +2813,9 @@ rollout TelltaleImporter "Telltale Games 'Almost All-In-One' Model Importer" wid
 							)
 							fclose f
 						)
+							)
+							)
+							)
 
 						(VerNum == 2):(
 							-- Version 2: Jurassic Park, Law & Order Legacies
