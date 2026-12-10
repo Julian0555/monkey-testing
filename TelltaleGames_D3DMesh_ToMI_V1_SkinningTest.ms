@@ -2714,6 +2714,8 @@ rollout TelltaleImporter "Telltale Games 'Almost All-In-One' Model Importer" wid
 												expectedFaceStart = sub.FaceStart + sub.PolygonCount * 3
 											)
 											if expectedFaceStart != v1FaceCount do v1CoverageValid = false
+											if not v1CoverageValid do v1MetadataValid = false
+											if v1MetadataValid then (
 											for r = 1 to v1Submeshes.count do (
 												local sub = v1Submeshes[r]
 												local baseVertex = AllVert_array.count
@@ -2744,13 +2746,19 @@ rollout TelltaleImporter "Telltale Games 'Almost All-In-One' Model Importer" wid
 												)
 											for tri = 0 to (sub.PolygonCount - 1) do (
 													local fp = sub.FaceStart + (tri * 3) + 1
-													local a = v1Indices[fp] - sub.VertexMin + baseVertex + 1
-													local b = v1Indices[fp + 1] - sub.VertexMin + baseVertex + 1
-													local c = v1Indices[fp + 2] - sub.VertexMin + baseVertex + 1
-													if (a < (baseVertex + 1)) or (b < (baseVertex + 1)) or (c < (baseVertex + 1)) or (a > AllVert_array.count) or (b > AllVert_array.count) or (c > AllVert_array.count) then v1MetadataValid = false
-													if (a != b) and (b != c) and (a != c) do (
-														append AllFace_array [a,b,c]
-														append AllMatID_array 1
+													local sourceA = v1Indices[fp]
+													local sourceB = v1Indices[fp + 1]
+													local sourceC = v1Indices[fp + 2]
+													if (sourceA < sub.VertexMin) or (sourceA > sub.VertexMax) or (sourceB < sub.VertexMin) or (sourceB > sub.VertexMax) or (sourceC < sub.VertexMin) or (sourceC > sub.VertexMax) then (
+														v1MetadataValid = false
+													) else (
+															local a = sourceA - sub.VertexMin + baseVertex + 1
+														local b = sourceB - sub.VertexMin + baseVertex + 1
+														local c = sourceC - sub.VertexMin + baseVertex + 1
+														if (a != b) and (b != c) and (a != c) do (
+															append AllFace_array [a,b,c]
+															append AllMatID_array 1
+														)
 													)
 												)
 											)
