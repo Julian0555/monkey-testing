@@ -2718,12 +2718,19 @@ rollout TelltaleImporter "Telltale Games 'Almost All-In-One' Model Importer" wid
 											if v1MetadataValid then (
 											for r = 1 to v1Submeshes.count do (
 												local sub = v1Submeshes[r]
+												local v1UsedVertices = #{}
+												for tri = 0 to (sub.PolygonCount - 1) do (
+													local usedFP = sub.FaceStart + (tri * 3) + 1
+													v1UsedVertices[v1Indices[usedFP] + 1] = true
+													v1UsedVertices[v1Indices[usedFP + 1] + 1] = true
+													v1UsedVertices[v1Indices[usedFP + 2] + 1] = true
+												)
 												local baseVertex = AllVert_array.count
 												for sourceVertex = (sub.VertexMin + 1) to (sub.VertexMax + 1) do (
 													append AllVert_array v1SourceVertices[sourceVertex]
 													if v1SourceNormals.count == v1VertCount do append AllNormal_array v1SourceNormals[sourceVertex]
 													if v1SourceUVs.count == v1VertCount do append AllUV_array v1SourceUVs[sourceVertex]
-													if v1WeightsAvailable then (
+													if v1WeightsAvailable and v1UsedVertices[sourceVertex] then (
 														local rawWeight = v1RawWeights[sourceVertex]
 														local rawBone = v1RawBoneIDs[sourceVertex]
 														local mappedIDs = #()
